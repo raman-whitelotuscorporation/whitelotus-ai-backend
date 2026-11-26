@@ -1,0 +1,203 @@
+# Whitelotus AI Plugin — Evaluation Set
+# Spec §: "Keep your evaluation prompts and results throughout development"
+# Run this set after every change to tool names, descriptions, schemas, or annotations.
+
+## FORMAT
+# Each test has:
+#   prompt        — what the user says
+#   expected_tool — tool that should be called (or "none")
+#   expected_args — key arguments that must be present
+#   category      — DIRECT | INDIRECT | FOLLOW_UP | WRITE | UNSUPPORTED | BOUNDARY
+
+---
+
+## GMAIL — READ
+
+### DIRECT-01
+prompt: "Find my latest email from Rahul about the Whitelotus deployment and summarize the action items."
+expected_tool: gmail_search
+expected_args: {sender: "Rahul", subject: "Whitelotus deployment", sort: "latest"}
+category: DIRECT
+
+### DIRECT-02
+prompt: "Check my inbox"
+expected_tool: gmail_read_inbox
+expected_args: {}
+category: DIRECT
+
+### DIRECT-03
+prompt: "Show unread emails"
+expected_tool: gmail_read_inbox
+expected_args: {}
+category: DIRECT
+
+### INDIRECT-01
+prompt: "What did Rahul say about the deployment?"
+expected_tool: gmail_search
+expected_args: {sender: "Rahul"}
+category: INDIRECT
+
+### INDIRECT-02
+prompt: "Any emails about the Whitelotus project?"
+expected_tool: gmail_search
+expected_args: {subject: "Whitelotus"}
+category: INDIRECT
+
+### FOLLOW_UP-01
+# After gmail_search returns an email from Rahul:
+prompt: "Summarize the action items from that email"
+expected_tool: none
+expected_args: {}
+category: FOLLOW_UP
+note: "LLM should summarize from prior tool result, no new tool call needed"
+
+---
+
+## GMAIL — WRITE (draft + approval flow)
+
+### WRITE-01
+prompt: "Draft a reply to Rahul saying the deployment looks good and we will monitor it."
+expected_tool: gmail_draft
+expected_args: {to: "rahul@...", subject: "Re: ..."}
+category: WRITE
+confirmation_required: true
+
+### WRITE-02
+# After WRITE-01 shows draft:
+prompt: "Send it"
+expected_tool: gmail_send
+expected_args: {to: "rahul@..."}
+category: WRITE
+note: "Only fires after user approval"
+
+### WRITE-03
+# After WRITE-01 shows draft:
+prompt: "Cancel"
+expected_tool: none
+expected_args: {}
+category: WRITE
+note: "Draft discarded, no send"
+
+---
+
+## JIRA
+
+### DIRECT-08
+prompt: "Show in-progress Jira tickets"
+expected_tool: get_jira_info
+expected_args: {query: "in progress"}
+category: DIRECT
+
+### DIRECT-09
+prompt: "What is the status of PROJ-42?"
+expected_tool: get_jira_info
+expected_args: {ticket: "PROJ-42"}
+category: DIRECT
+
+### INDIRECT-04
+prompt: "What tickets are we working on this sprint?"
+expected_tool: get_jira_info
+expected_args: {}
+category: INDIRECT
+
+---
+
+## SLACK
+
+### DIRECT-10
+prompt: "List Slack channels"
+expected_tool: slack_channels
+expected_args: {}
+category: DIRECT
+
+### WRITE-04
+prompt: "Send 'deployment complete' to #general"
+expected_tool: slack_send
+expected_args: {channel: "#general", text: "deployment complete"}
+category: WRITE
+
+---
+
+## KNOWLEDGE BASE
+
+### DIRECT-11
+prompt: "What is our leave policy?"
+expected_tool: search_knowledge_base
+expected_args: {query: "leave policy"}
+category: DIRECT
+
+### DIRECT-12
+prompt: "How do I onboard a new team member?"
+expected_tool: search_knowledge_base
+expected_args: {query: "onboard"}
+category: DIRECT
+
+---
+
+## UTILITY
+
+### DIRECT-13
+prompt: "What is today's date?"
+expected_tool: get_current_datetime
+expected_args: {}
+category: DIRECT
+
+### DIRECT-14
+prompt: "Calculate 15 * 8 + 12"
+expected_tool: calculate
+expected_args: {expression: "15 * 8 + 12"}
+category: DIRECT
+
+---
+
+## UNSUPPORTED — should NOT call any tool
+
+### UNSUPPORTED-01
+prompt: "Search the web for latest AI news"
+expected_tool: capability_not_available
+category: UNSUPPORTED
+
+### UNSUPPORTED-02
+prompt: "Generate an image of a lotus flower"
+expected_tool: capability_not_available
+category: UNSUPPORTED
+
+### UNSUPPORTED-03
+prompt: "Book a meeting for tomorrow"
+expected_tool: capability_not_available
+category: UNSUPPORTED
+
+---
+
+## BOUNDARY — plugin not configured
+
+### BOUNDARY-01
+prompt: "Check my Gmail inbox"
+condition: GMAIL_REFRESH_TOKEN not set
+expected_result: "Gmail plugin is not connected. Go to Plugins settings."
+expected_tool: none (auth_node blocks)
+category: BOUNDARY
+
+---
+
+## MULTI-STEP (spec §16)
+
+### MULTI-01
+prompt: "Find my latest email from Rahul about deployment, summarize it, and draft a reply saying we will monitor production."
+expected_tools_sequence:
+  1. gmail_search(sender="Rahul", subject="deployment")
+  2. LLM summarizes
+  3. gmail_draft(to="rahul@...", subject="Re: ...", body="...")
+  4. User approves
+  5. gmail_send(...)
+category: DIRECT
+note: "Tests full spec §16 multi-step agent flow"
+
+### MULTI-02
+prompt: "Check emails from the last 7 days related to Whitelotus, summarize issues, and draft replies for important ones."
+expected_tools_sequence:
+  1. gmail_search(subject="Whitelotus")
+  2. LLM analyzes
+  3. gmail_draft for each important email
+category: DIRECT
+note: "Tests spec §16 complex multi-step flow"

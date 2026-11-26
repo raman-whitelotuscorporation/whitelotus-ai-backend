@@ -1,0 +1,192 @@
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never
+
+stages:
+  - test
+  - build_and_push
+  - deploy
+
+variables:
+  AWS_REGION: us-east-1
+  AWS_ACCOUNT_ID: "926371223848"
+  ECR_REGISTRY: "$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
+  REPO: whitelotus-ai
+  TAG: $CI_COMMIT_SHORT_SHA
+  NEXT_PUBLIC_API_URL: "https://54.81.1.130.nip.io"
+  GIT_CLONE_PATH: $CI_BUILDS_DIR/$CI_CONCURRENT_ID/$CI_PROJECT_PATH
+  GIT_DEPTH: 1
+  DOCKER_BUILDKIT: 1
+
+# ── Test ──────────────────────────────────────────────────────────────────────
+
+lint:
+  stage: test
+  tags:
+    - local
+  script:
+    - echo "Running lint checks..."
+    - cd rest_api  && pip install ruff --quiet && ruff check . || true
+    - cd ../user   && ruff check . || true
+    - cd ../session && ruff check . || true
+    - cd ../chat   && ruff check . || true
+    - cd ../rag    && ruff check . || true
+    - cd ../integrations && ruff check . || true
+  only:
+    - main
+
+# ── Build & Push ──────────────────────────────────────────────────────────────
+
+.build_template: &build_template
+  stage: build_and_push
+  tags:
+    - local
+  before_script:
+    - aws ecr get-login-password --region $AWS_REGION
+      | docker login --username AWS --password-stdin $ECR_REGISTRY
+    - docker buildx create --use --name multiarch --driver-opt network=host 2>/dev/null || docker buildx use multiarch
+    - docker buildx inspect --bootstrap
+  retry:
+    max: 2
+    when: script_failure
+  only:
+    - main
+
+build_rest_api:
+  <<: *build_template
+  script:
+    - docker buildx build --platform linux/amd64
+      --build-arg APP_DIR=rest_api
+      -f rest_api/Dockerfile
+      -t $ECR_REGISTRY/$REPO:rest_api-$TAG
+      -t $ECR_REGISTRY/$REPO:rest_api-latest
+      --cache-to type=inline
+      --cache-from $ECR_REGISTRY/$REPO:rest_api-latest
+      --push .
+
+build_user:
+  <<: *build_template
+  script:
+    - docker buildx build --platform linux/amd64
+      --build-arg APP_DIR=user
+      -f user/Dockerfile
+      -t $ECR_REGISTRY/$REPO:user-$TAG
+      -t $ECR_REGISTRY/$REPO:user-latest
+      --cache-to type=inline
+      --cache-from $ECR_REGISTRY/$REPO:user-latest
+      --push .
+  needs: [build_rest_api]
+
+build_session:
+  <<: *build_template
+  script:
+    - docker buildx build --platform linux/amd64
+      --build-arg APP_DIR=session
+      -f session/Dockerfile
+      -t $ECR_REGISTRY/$REPO:session-$TAG
+      -t $ECR_REGISTRY/$REPO:session-latest
+      --cache-to type=inline
+      --cache-from $ECR_REGISTRY/$REPO:session-latest
+      --push .
+  needs: [build_user]
+
+build_chat:
+  <<: *build_template
+  script:
+    - docker buildx build --platform linux/amd64
+      --build-arg APP_DIR=chat
+      -f chat/Dockerfile
+      -t $ECR_REGISTRY/$REPO:chat-$TAG
+      -t $ECR_REGISTRY/$REPO:chat-latest
+      --cache-to type=inline
+      --cache-from $ECR_REGISTRY/$REPO:chat-latest
+      --push .
+  needs: [build_session]
+
+build_rag:
+  <<: *build_template
+  script:
+    - docker buildx build --platform linux/amd64
+      --build-arg APP_DIR=rag
+      -f rag/Dockerfile
+      -t $ECR_REGISTRY/$REPO:rag-$TAG
+      -t $ECR_REGISTRY/$REPO:rag-latest
+      --cache-to type=inline
+      --cache-from $ECR_REGISTRY/$REPO:rag-latest
+      --push .
+  needs: [build_chat]
+
+build_integrations:
+  <<: *build_template
+  script:
+    - docker buildx build --platform linux/amd64
+      --build-arg APP_DIR=integrations
+      -f integrations/Dockerfile
+      -t $ECR_REGISTRY/$REPO:integrations-$TAG
+      -t $ECR_REGISTRY/$REPO:integrations-latest
+      --cache-to type=inline
+      --cache-from $ECR_REGISTRY/$REPO:integrations-latest
+      --push .
+  needs: [build_rag]
+
+build_frontend:
+  <<: *build_template
+  script:
+    - docker buildx build --platform linux/amd64
+      --build-arg NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+      -f frontend/Dockerfile
+      -t $ECR_REGISTRY/$REPO:frontend-$TAG
+      -t $ECR_REGISTRY/$REPO:frontend-latest
+      --cache-to type=inline
+      --cache-from $ECR_REGISTRY/$REPO:frontend-latest
+      --push ./frontend
+  needs: [build_docs]
+
+build_docs:
+  <<: *build_template
+  script:
+    - docker buildx build --platform linux/amd64
+      -f docs/Dockerfile
+      -t $ECR_REGISTRY/$REPO:docs-$TAG
+      -t $ECR_REGISTRY/$REPO:docs-latest
+      --cache-to type=inline
+      --cache-from $ECR_REGISTRY/$REPO:docs-latest
+      --push ./docs
+  needs: [build_integrations]
+
+# ── Deploy ────────────────────────────────────────────────────────────────────
+
+deploy:
+  stage: deploy
+  tags:
+    - local
+  before_script:
+    - eval $(ssh-agent -s)
+    - chmod 400 "$EC2_SSH_KEY"
+    - ssh-add "$EC2_SSH_KEY"
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H $EC2_HOST >> ~/.ssh/known_hosts
+  script:
+    - |
+      ssh ubuntu@$EC2_HOST "
+        cd ~/app &&
+        aws ecr get-login-password --region $AWS_REGION \
+          | docker login --username AWS --password-stdin $ECR_REGISTRY &&
+        ECR_REGISTRY=$ECR_REGISTRY TAG=latest \
+          docker compose -f docker-compose.prod.yaml pull &&
+        ECR_REGISTRY=$ECR_REGISTRY TAG=latest \
+          docker compose -f docker-compose.prod.yaml up -d --remove-orphans &&
+        docker image prune -f
+      "
+  only:
+    - main
+  needs:
+    - build_rest_api
+    - build_user
+    - build_session
+    - build_chat
+    - build_rag
+    - build_integrations
+    - build_frontend
+    - build_docs

@@ -1,0 +1,20 @@
+{
+  "name": "whitelotus-local",
+  "interface": {
+    "displayName": "Whitelotus AI Plugins"
+  },
+  "plugins": [
+    {
+      "name": "whitelotus-ai",
+      "source": {
+        "source": "local",
+        "path": "./../"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

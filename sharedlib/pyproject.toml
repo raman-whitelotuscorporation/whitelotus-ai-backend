@@ -1,0 +1,28 @@
+[project]
+name = "sharedlib"
+version = "0.0.0"
+requires-python = ">=3.12"
+description = "Shared library for Whitelotus AI services"
+dependencies = [
+    "tzdata>=2024.1",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "asyncpg>=0.32.0",
+    "pydantic>=2.14.3",
+    "pydantic[email]>=2.14.3",
+    "httpx>=0.28.1",
+    "fastapi>=0.163.1",
+    "redis>=8.1.0",
+    "aio-pika>=10.2.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sharedlib"]
+
+[tool.ruff]
+line-length = 80
+[tool.ruff.lint]
+ignore = ["E501"]

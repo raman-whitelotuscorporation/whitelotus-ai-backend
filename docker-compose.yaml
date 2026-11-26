@@ -1,0 +1,275 @@
+networks:
+  whitelotus:
+    name: whitelotus
+
+volumes:
+  postgres:
+    driver: local
+  redis:
+    driver: local
+  ingest_staging:
+    driver: local
+
+x-common-healthcheck: &common-healthcheck
+  interval: 30s
+  timeout: 5s
+  retries: 3
+  start_period: 30s
+
+x-depends-infra: &depends-infra
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+
+  # ── Infrastructure ──────────────────────────────────────────────────────────
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: postgres
+    environment:
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB:       whitelotus
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    networks:
+      - whitelotus
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d whitelotus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: redis
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis:/data
+    networks:
+      - whitelotus
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - whitelotus
+    restart: always
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  # ── Application Services ────────────────────────────────────────────────────
+
+  session:
+    build:
+      context: .
+      dockerfile: session/Dockerfile
+      args:
+        - APP_DIR=session
+    image: whitelotus_session:local
+    container_name: session
+    env_file: .env
+    environment:
+      - POSTGRES_HOST=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbitmq:5672/
+    ports:
+      - "8002:8002"
+    networks:
+      - whitelotus
+    restart: always
+    depends_on: *depends-infra
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+
+  rag:
+    build:
+      context: .
+      dockerfile: rag/Dockerfile
+      args:
+        - APP_DIR=rag
+    image: whitelotus_rag:local
+    container_name: rag
+    user: "0:0"
+    env_file: .env
+    environment:
+      - POSTGRES_HOST=postgres
+      - PGVECTOR_DSN=postgresql://postgres:postgres@postgres:5432/whitelotus
+      - RABBIT_URL=amqp://guest:guest@rabbitmq:5672/
+      - AWS_REGION=${AWS_REGION:-ap-south-1}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME:-}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_ENDPOINT_URL=${AWS_ENDPOINT_URL:-}
+    ports:
+      - "8004:8004"
+    volumes:
+      - ingest_staging:/data/ingest
+    networks:
+      - whitelotus
+    restart: always
+    depends_on:
+      <<: *depends-infra
+      session:
+        condition: service_healthy
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+      start_period: 60s
+
+  integrations:
+    build:
+      context: .
+      dockerfile: integrations/Dockerfile
+      args:
+        - APP_DIR=integrations
+    image: whitelotus_integrations:local
+    container_name: integrations
+    env_file: .env
+    environment:
+      - POSTGRES_HOST=postgres
+      - FRONTEND_URL=http://localhost:3000/app
+      - RABBIT_URL=amqp://guest:guest@rabbitmq:5672/
+    ports:
+      - "8006:8006"
+    networks:
+      - whitelotus
+    restart: always
+    depends_on: *depends-infra
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+      start_period: 20s
+
+  chat:
+    build:
+      context: .
+      dockerfile: chat/Dockerfile
+      args:
+        - APP_DIR=chat
+    image: whitelotus_chat:local
+    container_name: chat
+    env_file: .env
+    environment:
+      - POSTGRES_HOST=postgres
+      - RAG_SERVICE_URL=http://rag:8004
+      - INTEGRATIONS_SERVICE_URL=http://integrations:8006
+      - RABBIT_URL=amqp://guest:guest@rabbitmq:5672/
+    # Chat is reached through the REST gateway on the internal Docker network.
+    # Do not expose its identity-header trust boundary directly on the host.
+    networks:
+      - whitelotus
+    restart: always
+    depends_on:
+      <<: *depends-infra
+      rag:
+        condition: service_started
+      integrations:
+        condition: service_started
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+
+  user:
+    build:
+      context: .
+      dockerfile: user/Dockerfile
+      args:
+        - APP_DIR=user
+    image: whitelotus_user:local
+    container_name: user
+    env_file: .env
+    environment:
+      - POSTGRES_HOST=postgres
+      - RABBIT_URL=amqp://guest:guest@rabbitmq:5672/
+    ports:
+      - "8005:8005"
+    networks:
+      - whitelotus
+    restart: always
+    depends_on: *depends-infra
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q '[p]ackage[.]app[.]main' /proc/*/cmdline 2>/dev/null || exit 1"]
+
+  docs:
+    build:
+      context: ./docs
+      dockerfile: Dockerfile
+    image: whitelotus_docs:local
+    container_name: docs
+    ports:
+      - "3001:3001"
+    networks:
+      - whitelotus
+    restart: always
+
+  rest_api:
+    build:
+      context: .
+      dockerfile: rest_api/Dockerfile
+      args:
+        - APP_DIR=rest_api
+    image: whitelotus_rest_api:local
+    container_name: rest_api
+    env_file: .env
+    environment:
+      - CHAT_SERVICE_URL=http://chat:8001
+      - SESSION_SERVICE_URL=http://session:8002
+      - RAG_SERVICE_URL=http://rag:8004
+      - USER_SERVICE_URL=http://user:8005
+      - INTEGRATIONS_SERVICE_URL=http://integrations:8006
+      - RABBIT_URL=amqp://guest:guest@rabbitmq:5672/
+      - AWS_REGION=${AWS_REGION:-ap-south-1}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME:-}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_ENDPOINT_URL=${AWS_ENDPOINT_URL:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ingest_staging:/data/ingest
+    networks:
+      - whitelotus
+    restart: always
+    depends_on:
+      <<: *depends-infra
+      user:
+        condition: service_healthy
+      chat:
+        condition: service_started
+      session:
+        condition: service_started
+      rag:
+        condition: service_started
+      integrations:
+        condition: service_started
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]

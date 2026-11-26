@@ -1,0 +1,73 @@
+[project]
+name = "rag"
+requires-python = ">=3.12"
+version = "0.0.0"
+description = "RAG service for Whitelotus AI"
+dependencies = [
+    "fastapi[standard]==0.163.1",
+    "uvicorn[standard]==0.54.0",
+    "pydantic>=2.14.3",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "asyncpg>=0.32.0",
+    "pgvector>=0.5.1",
+    "fastembed>=0.9.1",
+    "pypdf>=7.1.0",
+    "python-multipart>=0.0.34",
+    "redis>=8.1.0",
+    "psycopg2-binary>=2.9.13",
+    "aio-pika>=10.2.3",
+    "boto3>=1.44.4",
+    "sharedlib",
+]
+
+[tool.uv.sources]
+sharedlib = { path = "../sharedlib", editable = true }
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "coverage>=7.6.7",
+    "ruff>=0.7.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "alembic>=1.20.0",
+    "pytest>=8.3.3",
+    "redis>=8.1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["./package"]
+
+[project.scripts]
+rag_dev = "package.app.main:dev"
+rag_prod = "package.app.main:prod"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+asyncio_mode = "auto"
+testpaths = ["package/tests/"]
+
+[tool.coverage.run]
+source = ["./"]
+omit = [
+    "package/app/alembic/*",
+    "package/tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["pragma: no cover"]
+
+[tool.ruff]
+line-length = 80
+exclude = [".venv", "__pycache__", "alembic"]
+
+[tool.ruff.lint]
+ignore = ["E501"]

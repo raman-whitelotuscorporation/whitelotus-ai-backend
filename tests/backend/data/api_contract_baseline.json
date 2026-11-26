@@ -1,0 +1,4255 @@
+{
+  "routes": [
+    {
+      "module": "chat/package/app/handlers/chat_handlers.py",
+      "function": "chat_stream_sse",
+      "router": "router",
+      "path": "/stream",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "Cache-Control",
+        "Connection",
+        "X-Accel-Buffering",
+        "message"
+      ],
+      "response_statuses": [
+        400
+      ]
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_archive",
+      "router": "router",
+      "path": "/gmail/message/{message_id}/archive",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "message_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_download_attachment",
+      "router": "router",
+      "path": "/gmail/message/{message_id}/attachment/{attachment_id}",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "message_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "attachment_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_draft",
+      "router": "router",
+      "path": "/gmail/draft",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "req",
+          "type": "GmailSendRequest",
+          "optional": false
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_forward",
+      "router": "router",
+      "path": "/gmail/forward",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "GmailForwardRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_get_message",
+      "router": "router",
+      "path": "/gmail/message/{message_id}",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "message_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_get_thread",
+      "router": "router",
+      "path": "/gmail/thread/{thread_id}",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "thread_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_health",
+      "router": "router",
+      "path": "/gmail/health",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "connected",
+        "total",
+        "unread",
+        "usable"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_inbox",
+      "router": "router",
+      "path": "/gmail/inbox",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "max_results",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_label_stats",
+      "router": "router",
+      "path": "/gmail/label/{label}",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "label",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_list_attachments",
+      "router": "router",
+      "path": "/gmail/message/{message_id}/attachments",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "message_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_list_drafts",
+      "router": "router",
+      "path": "/gmail/drafts",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "query",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "max_results",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_list_labels",
+      "router": "router",
+      "path": "/gmail/labels",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_mark_read",
+      "router": "router",
+      "path": "/gmail/message/{message_id}/read",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "message_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_mark_unread",
+      "router": "router",
+      "path": "/gmail/message/{message_id}/unread",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "message_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_modify_labels",
+      "router": "router",
+      "path": "/gmail/labels/modify",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "GmailModifyLabelsRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_oauth_callback",
+      "router": "router",
+      "path": "/gmail/callback",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_oauth_start",
+      "router": "router",
+      "path": "/gmail/auth",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "token",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_reply",
+      "router": "router",
+      "path": "/gmail/reply",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "GmailReplyRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_search_endpoint",
+      "router": "router",
+      "path": "/gmail/search",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "query",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "sender",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "subject",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "sort",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "max_results",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_send",
+      "router": "router",
+      "path": "/gmail/send",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "GmailSendRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_star",
+      "router": "router",
+      "path": "/gmail/message/{message_id}/star",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "message_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "req",
+          "type": "GmailStarRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_stats",
+      "router": "router",
+      "path": "/gmail/stats",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "gmail_trash",
+      "router": "router",
+      "path": "/gmail/message/{message_id}/trash",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "message_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_cal_create_event",
+      "router": "router",
+      "path": "/google_cal/events",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_cal_delete_event",
+      "router": "router",
+      "path": "/google_cal/events/{event_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "event_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "deleted"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_cal_list_events",
+      "router": "router",
+      "path": "/google_cal/events",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "max_results",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "time_min",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "time_max",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_cal_oauth_callback",
+      "router": "router",
+      "path": "/google_cal/callback",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_cal_oauth_start",
+      "router": "router",
+      "path": "/google_cal/auth",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "token",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_copy_file",
+      "router": "router",
+      "path": "/google_drive/file/{file_id}/copy",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_create_file",
+      "router": "router",
+      "path": "/google_drive/files/create",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_create_permission",
+      "router": "router",
+      "path": "/google_drive/file/{file_id}/permissions",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_delete_permission",
+      "router": "router",
+      "path": "/google_drive/file/{file_id}/permissions/{permission_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "permission_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "deleted"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_get_file",
+      "router": "router",
+      "path": "/google_drive/file/{file_id}",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_list_files",
+      "router": "router",
+      "path": "/google_drive/files",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "query",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "max_results",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_list_permissions",
+      "router": "router",
+      "path": "/google_drive/file/{file_id}/permissions",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_move_file",
+      "router": "router",
+      "path": "/google_drive/file/{file_id}/move",
+      "methods": [
+        "PATCH"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_oauth_callback",
+      "router": "router",
+      "path": "/google_drive/callback",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_oauth_start",
+      "router": "router",
+      "path": "/google_drive/auth",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "token",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_search",
+      "router": "router",
+      "path": "/google_drive/search",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "q",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "max_results",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "google_drive_update_file",
+      "router": "router",
+      "path": "/google_drive/file/{file_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "integration_status",
+      "router": "router",
+      "path": "/status",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "email",
+        "google_cal",
+        "google_drive",
+        "jira",
+        "slack",
+        "teams"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "jira_create_issue",
+      "router": "router",
+      "path": "/jira/issue",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "JiraCreateIssueRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "jira_issue",
+      "router": "router",
+      "path": "/jira/issue/{issue_key}",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "issue_key",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "jira_issues",
+      "router": "router",
+      "path": "/jira/issues",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "project",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "status",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "jira_oauth_callback",
+      "router": "router",
+      "path": "/jira/callback",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "jira_oauth_start",
+      "router": "router",
+      "path": "/jira/auth",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "token",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "jira_projects",
+      "router": "router",
+      "path": "/jira/projects",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "ping",
+      "router": "router",
+      "path": "/ping",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [],
+      "return": null,
+      "response_keys": [
+        "pong"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "set_connection",
+      "router": "router",
+      "path": "/connections/{plugin_name}",
+      "methods": [
+        "PUT"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "plugin_name",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "req",
+          "type": "ConnectionRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "is_active",
+        "plugin",
+        "user_id"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "slack_channels",
+      "router": "router",
+      "path": "/slack/channels",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "slack_history",
+      "router": "router",
+      "path": "/slack/history",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "slack_oauth_callback",
+      "router": "router",
+      "path": "/slack/callback",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "slack_oauth_start",
+      "router": "router",
+      "path": "/slack/auth",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "token",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "slack_send",
+      "router": "router",
+      "path": "/slack/message",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "SlackMessageRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_channel_messages",
+      "router": "router",
+      "path": "/teams/messages",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "team_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "channel_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "top",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_list_channels",
+      "router": "router",
+      "path": "/teams/channels",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "team_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_list_teams",
+      "router": "router",
+      "path": "/teams/teams",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_me",
+      "router": "router",
+      "path": "/teams/me",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_members",
+      "router": "router",
+      "path": "/teams/members",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "team_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_oauth_callback",
+      "router": "router",
+      "path": "/teams/callback",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_oauth_start",
+      "router": "router",
+      "path": "/teams/auth",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "token",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_search",
+      "router": "router",
+      "path": "/teams/search",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "team_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "q",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_send",
+      "router": "router",
+      "path": "/teams/message",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "TeamsMessageRequest",
+          "optional": false
+        },
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/integration_handlers.py",
+      "function": "teams_token",
+      "router": "router",
+      "path": "/teams/token",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "x_user_id",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_internal_secret",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "access_token"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/webhook_handlers.py",
+      "function": "jira_webhook",
+      "router": "router",
+      "path": "/webhooks/jira",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_atlassian_token",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "event",
+        "ok"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/webhook_handlers.py",
+      "function": "slack_webhook",
+      "router": "router",
+      "path": "/webhooks/slack",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_slack_signature",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "x_slack_request_timestamp",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "challenge",
+        "event",
+        "ok"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/handlers/webhook_handlers.py",
+      "function": "teams_webhook",
+      "router": "router",
+      "path": "/webhooks/teams",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "x_teams_signature",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "event",
+        "ok"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/mcp/oauth.py",
+      "function": "oauth_authorization_server_metadata",
+      "router": "router",
+      "path": "/.well-known/oauth-authorization-server",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [],
+      "return": null,
+      "response_keys": [
+        "authorization_endpoint",
+        "code_challenge_methods_supported",
+        "grant_types_supported",
+        "issuer",
+        "response_types_supported",
+        "scopes_supported",
+        "token_endpoint",
+        "token_endpoint_auth_methods_supported"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/mcp/oauth.py",
+      "function": "oauth_authorize",
+      "router": "router",
+      "path": "/oauth/authorize",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "redirect_uri",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "code_challenge",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "code_challenge_method",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "response_type",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "scope",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "client_id",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "error"
+      ],
+      "response_statuses": [
+        500
+      ]
+    },
+    {
+      "module": "integrations/package/app/mcp/oauth.py",
+      "function": "oauth_google_callback",
+      "router": "router",
+      "path": "/oauth/google/callback",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "code",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "error"
+      ],
+      "response_statuses": [
+        400
+      ]
+    },
+    {
+      "module": "integrations/package/app/mcp/oauth.py",
+      "function": "oauth_token",
+      "router": "router",
+      "path": "/oauth/token",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "access_token",
+        "error",
+        "expires_in",
+        "scope",
+        "token_type"
+      ],
+      "response_statuses": [
+        400
+      ]
+    },
+    {
+      "module": "integrations/package/app/mcp/server.py",
+      "function": "mcp_endpoint",
+      "router": "router",
+      "path": "/mcp",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": [
+        400
+      ]
+    },
+    {
+      "module": "integrations/package/app/mcp/server.py",
+      "function": "mcp_health",
+      "router": "router",
+      "path": "/mcp/health",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [],
+      "return": null,
+      "response_keys": [
+        "dynamic",
+        "protocol",
+        "server",
+        "status",
+        "tools",
+        "version"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "integrations/package/app/mcp/server.py",
+      "function": "oauth_protected_resource",
+      "router": "router",
+      "path": "/.well-known/oauth-protected-resource",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [],
+      "return": null,
+      "response_keys": [
+        "authorization_servers",
+        "resource",
+        "resource_documentation",
+        "scopes_supported"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/admin.py",
+      "function": "deactivate_user",
+      "router": "admin_router",
+      "path": "/users/{user_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "user_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/admin.py",
+      "function": "list_users",
+      "router": "admin_router",
+      "path": "/users",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "list[UserResponseSchema] | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/admin.py",
+      "function": "update_role",
+      "router": "admin_router",
+      "path": "/users/{user_id}/role",
+      "methods": [
+        "PUT"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "user_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "req",
+          "type": "UpdateRoleRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "UserResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/auth.py",
+      "function": "login",
+      "router": "auth_router",
+      "path": "/login",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "LoginRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "LoginResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/auth.py",
+      "function": "logout",
+      "router": "auth_router",
+      "path": "/logout",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "RefreshRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/auth.py",
+      "function": "refresh_token",
+      "router": "auth_router",
+      "path": "/refresh",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "RefreshRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "TokenResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/auth.py",
+      "function": "register",
+      "router": "auth_router",
+      "path": "/register",
+      "methods": [
+        "POST"
+      ],
+      "status_code": 201,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "RegisterRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "RegisterResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message",
+        "user"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/base.py",
+      "function": "health",
+      "router": "base_router",
+      "path": "/health",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [],
+      "return": null,
+      "response_keys": [
+        "service",
+        "status"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/base.py",
+      "function": "root",
+      "router": "base_router",
+      "path": "/",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [],
+      "return": null,
+      "response_keys": [
+        "msg",
+        "status"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/profile.py",
+      "function": "change_password",
+      "router": "profile_router",
+      "path": "/password",
+      "methods": [
+        "PUT"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "ChangePasswordRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/profile.py",
+      "function": "get_me",
+      "router": "profile_router",
+      "path": "",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "UserResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/profile.py",
+      "function": "update_me",
+      "router": "profile_router",
+      "path": "",
+      "methods": [
+        "PUT"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "UpdateProfileRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "UserResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/proxy.py",
+      "function": "proxy",
+      "router": "proxy_router",
+      "path": "/{path:path}",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PATCH",
+        "POST",
+        "PUT"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": false,
+      "parameters": [
+        {
+          "name": "path",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        }
+      ],
+      "return": null,
+      "response_keys": [
+        "Cache-Control",
+        "Retry-After",
+        "X-Accel-Buffering",
+        "error",
+        "message"
+      ],
+      "response_statuses": [
+        401,
+        404,
+        429,
+        502,
+        503
+      ]
+    },
+    {
+      "module": "rest_api/package/app/api/rag.py",
+      "function": "delete_document",
+      "router": "rag_router",
+      "path": "/document/{doc_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "doc_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/rag.py",
+      "function": "ingest",
+      "router": "rag_router",
+      "path": "/ingest",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "IngestRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "IngestResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/rag.py",
+      "function": "ingest_file",
+      "router": "rag_router",
+      "path": "/ingest/file",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        },
+        {
+          "name": "file",
+          "type": "UploadFile",
+          "optional": true
+        },
+        {
+          "name": "source",
+          "type": "str",
+          "optional": true
+        }
+      ],
+      "return": "IngestResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/rag.py",
+      "function": "list_documents",
+      "router": "rag_router",
+      "path": "/documents",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "list[DocumentInfoSchema] | BaseResponseSchema",
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/rag.py",
+      "function": "publish_document",
+      "router": "rag_router",
+      "path": "/document/{doc_id}/publish",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "doc_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        },
+        {
+          "name": "published",
+          "type": "bool",
+          "optional": true
+        }
+      ],
+      "return": null,
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/rag.py",
+      "function": "search",
+      "router": "rag_router",
+      "path": "/search",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "req",
+          "type": "SearchRequestSchema",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "SearchResponseSchema | BaseResponseSchema",
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/session.py",
+      "function": "create_session",
+      "router": "session_router",
+      "path": "",
+      "methods": [
+        "POST"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "SessionResponseSchema | BaseResponseSchema",
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/session.py",
+      "function": "delete_session",
+      "router": "session_router",
+      "path": "/{session_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "session_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/session.py",
+      "function": "get_history",
+      "router": "session_router",
+      "path": "/{session_id}/history",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "session_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "HistoryResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/session.py",
+      "function": "get_session",
+      "router": "session_router",
+      "path": "/{session_id}",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "session_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "SessionResponseSchema | BaseResponseSchema",
+      "response_keys": [
+        "message"
+      ],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/session.py",
+      "function": "list_sessions",
+      "router": "session_router",
+      "path": "/sessions",
+      "methods": [
+        "GET"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "list | BaseResponseSchema",
+      "response_keys": [],
+      "response_statuses": []
+    },
+    {
+      "module": "rest_api/package/app/api/session.py",
+      "function": "rename_session",
+      "router": "session_router",
+      "path": "/{session_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "status_code": null,
+      "response_model": null,
+      "include_in_schema": null,
+      "parameters": [
+        {
+          "name": "session_id",
+          "type": "str",
+          "optional": false
+        },
+        {
+          "name": "req",
+          "type": "SessionRenameSchema",
+          "optional": false
+        },
+        {
+          "name": "request",
+          "type": "Request",
+          "optional": false
+        },
+        {
+          "name": "response",
+          "type": "Response",
+          "optional": false
+        }
+      ],
+      "return": "BaseResponseSchema",
+      "response_keys": [],
+      "response_statuses": []
+    }
+  ],
+  "router_mounts": [
+    {
+      "module": "chat/package/app/main.py",
+      "router": "router",
+      "kwargs": {
+        "prefix": "/api/chat-svc",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "module": "integrations/package/app/main.py",
+      "router": "mcp_router",
+      "kwargs": {
+        "tags": [
+          "mcp"
+        ]
+      }
+    },
+    {
+      "module": "integrations/package/app/main.py",
+      "router": "oauth_router",
+      "kwargs": {
+        "tags": [
+          "oauth"
+        ]
+      }
+    },
+    {
+      "module": "integrations/package/app/main.py",
+      "router": "router",
+      "kwargs": {
+        "prefix": "/api/integrations-svc",
+        "tags": [
+          "integrations"
+        ]
+      }
+    },
+    {
+      "module": "integrations/package/app/main.py",
+      "router": "webhook_router",
+      "kwargs": {
+        "prefix": "/api/integrations-svc",
+        "tags": [
+          "webhooks"
+        ]
+      }
+    },
+    {
+      "module": "rest_api/package/app/main.py",
+      "router": "a_app.proxy_router",
+      "kwargs": {
+        "prefix": "API_STR"
+      }
+    },
+    {
+      "module": "rest_api/package/app/main.py",
+      "router": "obj",
+      "kwargs": {
+        "prefix": "API_STR"
+      }
+    }
+  ],
+  "models": {
+    "integrations/package/app/handlers/integration_handlers.py::ConnectionRequest": {
+      "fields": {
+        "is_active": {
+          "type": "bool",
+          "required": false
+        }
+      }
+    },
+    "integrations/package/app/handlers/integration_handlers.py::GmailForwardRequest": {
+      "fields": {
+        "message_id": {
+          "type": "str",
+          "required": true
+        },
+        "to": {
+          "type": "str",
+          "required": true
+        },
+        "body": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "integrations/package/app/handlers/integration_handlers.py::GmailModifyLabelsRequest": {
+      "fields": {
+        "message_id": {
+          "type": "str",
+          "required": true
+        },
+        "add_labels": {
+          "type": "list[str]",
+          "required": false
+        },
+        "remove_labels": {
+          "type": "list[str]",
+          "required": false
+        }
+      }
+    },
+    "integrations/package/app/handlers/integration_handlers.py::GmailReplyRequest": {
+      "fields": {
+        "message_id": {
+          "type": "str",
+          "required": true
+        },
+        "body": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "integrations/package/app/handlers/integration_handlers.py::GmailSendRequest": {
+      "fields": {
+        "to": {
+          "type": "str",
+          "required": true
+        },
+        "subject": {
+          "type": "str",
+          "required": true
+        },
+        "body": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "integrations/package/app/handlers/integration_handlers.py::GmailStarRequest": {
+      "fields": {
+        "starred": {
+          "type": "bool",
+          "required": false
+        }
+      }
+    },
+    "integrations/package/app/handlers/integration_handlers.py::JiraCreateIssueRequest": {
+      "fields": {
+        "project": {
+          "type": "str",
+          "required": true
+        },
+        "summary": {
+          "type": "str",
+          "required": true
+        },
+        "description": {
+          "type": "str",
+          "required": false
+        },
+        "issue_type": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "integrations/package/app/handlers/integration_handlers.py::SlackMessageRequest": {
+      "fields": {
+        "channel": {
+          "type": "str",
+          "required": true
+        },
+        "text": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "integrations/package/app/handlers/integration_handlers.py::TeamsMessageRequest": {
+      "fields": {
+        "team_id": {
+          "type": "str",
+          "required": true
+        },
+        "channel_id": {
+          "type": "str",
+          "required": true
+        },
+        "content": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/chat.py::ChatRequestSchema": {
+      "fields": {
+        "session_id": {
+          "type": "str",
+          "required": false
+        },
+        "message": {
+          "type": "str",
+          "required": false
+        },
+        "display_message": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/chat.py::ChatResponseSchema": {
+      "fields": {
+        "response": {
+          "type": "str",
+          "required": true
+        },
+        "session_id": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/common.py::BaseResponseSchema": {
+      "fields": {
+        "message": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "errors": {
+          "type": "Optional[dict]",
+          "required": false
+        },
+        "special_code": {
+          "type": "Optional[int]",
+          "required": false
+        },
+        "warning": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/common.py::ValidationErrorResponseSchema": {
+      "fields": {
+        "message": {
+          "type": "str",
+          "required": false
+        },
+        "errors": {
+          "type": "dict",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/rag.py::DocumentInfoSchema": {
+      "fields": {
+        "doc_id": {
+          "type": "str",
+          "required": true
+        },
+        "source": {
+          "type": "str",
+          "required": true
+        },
+        "chunk_count": {
+          "type": "int",
+          "required": true
+        },
+        "status": {
+          "type": "DocumentStatus",
+          "required": true
+        },
+        "file_type": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "mime_type": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "file_size": {
+          "type": "Optional[int]",
+          "required": false
+        },
+        "user_id": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "tenant_id": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "company_visible": {
+          "type": "bool",
+          "required": false
+        },
+        "created_at": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "updated_at": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/rag.py::IngestRequestSchema": {
+      "fields": {
+        "text": {
+          "type": "str",
+          "required": false
+        },
+        "source": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/rag.py::IngestResponseSchema": {
+      "fields": {
+        "doc_id": {
+          "type": "str",
+          "required": true
+        },
+        "source": {
+          "type": "str",
+          "required": true
+        },
+        "chunk_count": {
+          "type": "int",
+          "required": true
+        },
+        "status": {
+          "type": "DocumentStatus",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/rag.py::SearchRequestSchema": {
+      "fields": {
+        "query": {
+          "type": "str",
+          "required": false
+        },
+        "top_k": {
+          "type": "int",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/rag.py::SearchResponseSchema": {
+      "fields": {
+        "query": {
+          "type": "str",
+          "required": true
+        },
+        "results": {
+          "type": "List[SearchResultSchema]",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/rag.py::SearchResultSchema": {
+      "fields": {
+        "chunk_id": {
+          "type": "str",
+          "required": true
+        },
+        "source": {
+          "type": "str",
+          "required": true
+        },
+        "content": {
+          "type": "str",
+          "required": true
+        },
+        "score": {
+          "type": "float",
+          "required": true
+        },
+        "page_number": {
+          "type": "Optional[int]",
+          "required": false
+        },
+        "doc_id": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "metadata": {
+          "type": "dict",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/session.py::HistoryResponseSchema": {
+      "fields": {
+        "session_id": {
+          "type": "str",
+          "required": true
+        },
+        "messages": {
+          "type": "List[MessageSchema]",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/session.py::MessageSchema": {
+      "fields": {
+        "role": {
+          "type": "Literal['user', 'assistant']",
+          "required": true
+        },
+        "type": {
+          "type": "Literal['text', 'action', 'document_selector']",
+          "required": false
+        },
+        "content": {
+          "type": "str",
+          "required": false
+        },
+        "data": {
+          "type": "Dict[str, Any]",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/session.py::SessionRenameSchema": {
+      "fields": {
+        "title": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/session.py::SessionResponseSchema": {
+      "fields": {
+        "session_id": {
+          "type": "str",
+          "required": true
+        },
+        "title": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "created_at": {
+          "type": "Optional[datetime]",
+          "required": false
+        },
+        "updated_at": {
+          "type": "Optional[datetime]",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::ChangePasswordRequestSchema": {
+      "fields": {
+        "current_password": {
+          "type": "str",
+          "required": false
+        },
+        "new_password": {
+          "type": "PasswordField",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::LoginRequestSchema": {
+      "fields": {
+        "email": {
+          "type": "EmailStr",
+          "required": true
+        },
+        "password": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::LoginResponseSchema": {
+      "fields": {
+        "access_token": {
+          "type": "str",
+          "required": true
+        },
+        "refresh_token": {
+          "type": "str",
+          "required": true
+        },
+        "token_type": {
+          "type": "str",
+          "required": false
+        },
+        "user": {
+          "type": "UserResponseSchema",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::PasswordResetConfirmSchema": {
+      "fields": {
+        "code": {
+          "type": "str",
+          "required": true
+        },
+        "new_password": {
+          "type": "PasswordField",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::RefreshRequestSchema": {
+      "fields": {
+        "refresh_token": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::RegisterRequestSchema": {
+      "fields": {
+        "email": {
+          "type": "EmailStr",
+          "required": true
+        },
+        "display_name": {
+          "type": "str",
+          "required": false
+        },
+        "password": {
+          "type": "PasswordField",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::RegisterResponseSchema": {
+      "fields": {
+        "access_token": {
+          "type": "str",
+          "required": true
+        },
+        "refresh_token": {
+          "type": "str",
+          "required": true
+        },
+        "token_type": {
+          "type": "str",
+          "required": false
+        },
+        "user": {
+          "type": "UserResponseSchema",
+          "required": true
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::TokenResponseSchema": {
+      "fields": {
+        "access_token": {
+          "type": "str",
+          "required": true
+        },
+        "refresh_token": {
+          "type": "str",
+          "required": true
+        },
+        "token_type": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::UpdateProfileRequestSchema": {
+      "fields": {
+        "display_name": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "avatar_url": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::UpdateRoleRequestSchema": {
+      "fields": {
+        "role": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "rest_api/package/app/schemas/user.py::UserResponseSchema": {
+      "fields": {
+        "user_id": {
+          "type": "str",
+          "required": true
+        },
+        "email": {
+          "type": "str",
+          "required": true
+        },
+        "display_name": {
+          "type": "str",
+          "required": true
+        },
+        "role": {
+          "type": "str",
+          "required": true
+        },
+        "is_active": {
+          "type": "bool",
+          "required": true
+        },
+        "avatar_url": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "created_at": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "updated_at": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::ChangePasswordRequest": {
+      "fields": {
+        "current_password": {
+          "type": "str",
+          "required": false
+        },
+        "new_password": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::ChatRequest": {
+      "fields": {
+        "session_id": {
+          "type": "str",
+          "required": false
+        },
+        "message": {
+          "type": "str",
+          "required": false
+        },
+        "user_id": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::ChatResponse": {
+      "fields": {
+        "session_id": {
+          "type": "str",
+          "required": true
+        },
+        "role": {
+          "type": "str",
+          "required": false
+        },
+        "content": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::DocumentInfo": {
+      "fields": {
+        "doc_id": {
+          "type": "str",
+          "required": true
+        },
+        "source": {
+          "type": "str",
+          "required": true
+        },
+        "chunk_count": {
+          "type": "int",
+          "required": true
+        },
+        "status": {
+          "type": "DocumentStatus",
+          "required": true
+        },
+        "file_type": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "mime_type": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "file_size": {
+          "type": "Optional[int]",
+          "required": false
+        },
+        "user_id": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "created_at": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "updated_at": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::ErrorResponse": {
+      "fields": {
+        "error": {
+          "type": "str",
+          "required": true
+        },
+        "detail": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::HistoryResponse": {
+      "fields": {
+        "session_id": {
+          "type": "str",
+          "required": true
+        },
+        "messages": {
+          "type": "list[MessageSchema]",
+          "required": true
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::IngestRequest": {
+      "fields": {
+        "text": {
+          "type": "str",
+          "required": false
+        },
+        "source": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::IngestResponse": {
+      "fields": {
+        "doc_id": {
+          "type": "str",
+          "required": true
+        },
+        "source": {
+          "type": "str",
+          "required": true
+        },
+        "chunk_count": {
+          "type": "int",
+          "required": true
+        },
+        "status": {
+          "type": "DocumentStatus",
+          "required": true
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::LoginRequest": {
+      "fields": {
+        "email": {
+          "type": "EmailStr",
+          "required": true
+        },
+        "password": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::MessageSchema": {
+      "fields": {
+        "role": {
+          "type": "str",
+          "required": true
+        },
+        "content": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::OAuthTokenInfo": {
+      "fields": {
+        "provider": {
+          "type": "str",
+          "required": true
+        },
+        "has_access_token": {
+          "type": "bool",
+          "required": true
+        },
+        "has_refresh_token": {
+          "type": "bool",
+          "required": true
+        },
+        "expires_at": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "scopes": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "updated_at": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::OAuthTokenUpsert": {
+      "fields": {
+        "provider": {
+          "type": "str",
+          "required": false
+        },
+        "access_token": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "refresh_token": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "expires_at": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "scopes": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::RefreshRequest": {
+      "fields": {
+        "refresh_token": {
+          "type": "str",
+          "required": true
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::RegisterRequest": {
+      "fields": {
+        "email": {
+          "type": "EmailStr",
+          "required": true
+        },
+        "display_name": {
+          "type": "str",
+          "required": false
+        },
+        "password": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::SearchRequest": {
+      "fields": {
+        "query": {
+          "type": "str",
+          "required": false
+        },
+        "top_k": {
+          "type": "int",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::SearchResponse": {
+      "fields": {
+        "query": {
+          "type": "str",
+          "required": true
+        },
+        "results": {
+          "type": "list[SearchResult]",
+          "required": true
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::SearchResult": {
+      "fields": {
+        "chunk_id": {
+          "type": "str",
+          "required": true
+        },
+        "source": {
+          "type": "str",
+          "required": true
+        },
+        "content": {
+          "type": "str",
+          "required": true
+        },
+        "score": {
+          "type": "float",
+          "required": true
+        },
+        "page_number": {
+          "type": "Optional[int]",
+          "required": false
+        },
+        "doc_id": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "metadata": {
+          "type": "dict",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::TokenResponse": {
+      "fields": {
+        "access_token": {
+          "type": "str",
+          "required": true
+        },
+        "refresh_token": {
+          "type": "str",
+          "required": true
+        },
+        "token_type": {
+          "type": "str",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::UpdateProfileRequest": {
+      "fields": {
+        "display_name": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "avatar_url": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::UpdateRoleRequest": {
+      "fields": {
+        "role": {
+          "type": "UserRole",
+          "required": true
+        }
+      }
+    },
+    "sharedlib/sharedlib/schemas/schemas.py::UserProfile": {
+      "fields": {
+        "user_id": {
+          "type": "str",
+          "required": true
+        },
+        "email": {
+          "type": "str",
+          "required": true
+        },
+        "display_name": {
+          "type": "str",
+          "required": true
+        },
+        "role": {
+          "type": "UserRole",
+          "required": true
+        },
+        "is_active": {
+          "type": "bool",
+          "required": true
+        },
+        "avatar_url": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "created_at": {
+          "type": "Optional[str]",
+          "required": false
+        },
+        "updated_at": {
+          "type": "Optional[str]",
+          "required": false
+        }
+      }
+    }
+  },
+  "sse": {
+    "encoder_sha256": "66f93fd76ab4f42f0f6e231f7486cfaf0d878e90230aa54fb254becf15e0008d",
+    "callsites": [
+      {
+        "event": "error",
+        "payload_keys": [
+          "message"
+        ]
+      },
+      {
+        "event": "done",
+        "payload_keys": []
+      },
+      {
+        "event": "error",
+        "payload_keys": [
+          "message"
+        ]
+      },
+      {
+        "event": "done",
+        "payload_keys": []
+      },
+      {
+        "event": "status",
+        "payload_keys": [
+          "message"
+        ]
+      },
+      {
+        "event": "token",
+        "payload_keys": [
+          "text"
+        ]
+      },
+      {
+        "event": "status",
+        "payload_keys": [
+          "message"
+        ]
+      },
+      {
+        "event": "document_selector",
+        "payload_keys": [
+          "<dynamic-payload>"
+        ]
+      },
+      {
+        "event": "error",
+        "payload_keys": [
+          "message"
+        ]
+      },
+      {
+        "event": "done",
+        "payload_keys": [
+          "<dynamic-payload>"
+        ]
+      },
+      {
+        "event": "error",
+        "payload_keys": [
+          "message"
+        ]
+      },
+      {
+        "event": "done",
+        "payload_keys": []
+      }
+    ],
+    "documented_events": [
+      "status",
+      "document_selector",
+      "token",
+      "error",
+      "done"
+    ]
+  }
+}

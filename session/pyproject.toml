@@ -1,0 +1,62 @@
+[project]
+name = "session"
+requires-python = ">=3.12"
+version = "0.0.0"
+description = "Session service for Whitelotus AI"
+dependencies = [
+    "fastapi[standard]==0.163.1",
+    "uvicorn[standard]==0.54.0",
+    "pydantic>=2.14.3",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "asyncpg>=0.32.0",
+    "alembic>=1.20.1",
+    "psycopg2-binary>=2.9.13",
+    "aio-pika>=10.2.3",
+    "sharedlib",
+]
+
+[tool.uv.sources]
+sharedlib = { path = "../sharedlib", editable = true }
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "coverage>=7.6.7",
+    "ruff>=0.7.4",
+    "httpx>=0.27.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["./package"]
+
+[project.scripts]
+session_dev = "package.app.main:dev"
+session_prod = "package.app.main:prod"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+asyncio_mode = "auto"
+testpaths = ["package/tests/"]
+
+[tool.coverage.run]
+source = ["./"]
+omit = [
+    "package/app/alembic/*",
+    "package/tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["pragma: no cover"]
+
+[tool.ruff]
+line-length = 80
+exclude = [".venv", "__pycache__", "alembic"]
+
+[tool.ruff.lint]
+ignore = ["E501"]

@@ -1,0 +1,68 @@
+[project]
+name = "rest_api"
+requires-python = ">=3.12"
+version = "0.0.0"
+description = "API Gateway for Whitelotus AI"
+dependencies = [
+    "tzdata>=2024.1",
+    "fastapi[standard]==0.163.1",
+    "uvicorn[standard]==0.54.0",
+    "pydantic>=2.14.3",
+    "httpx>=0.28.1",
+    "pypdf>=7.1.0",
+    "PyJWT>=2.15.1",
+    "python-jose[cryptography]>=3.5.0",
+    "redis>=8.1.0",
+    "sentry-sdk>=2.75.0",
+    "aio-pika>=10.2.3",
+    "boto3>=1.44.4",
+    "PyMuPDF>=2.1",
+    "Pillow>=13.0.0",
+    "pytesseract>=0.3.13,<0.4.0",
+    "sharedlib",
+]
+
+[tool.uv.sources]
+sharedlib = { path = "../sharedlib", editable = true }
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "coverage>=7.6.7",
+    "ruff>=0.7.4",
+    "httpx>=0.27.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["./package"]
+
+[project.scripts]
+rest_api = "package.app.main:prod"
+rest_api_dev = "package.app.main:dev"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+asyncio_mode = "auto"
+testpaths = ["package/tests/"]
+
+[tool.coverage.run]
+source = ["./"]
+omit = [
+    "package/tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["pragma: no cover"]
+
+[tool.ruff]
+line-length = 80
+exclude = [".venv", "__pycache__"]
+
+[tool.ruff.lint]
+ignore = ["E501"]

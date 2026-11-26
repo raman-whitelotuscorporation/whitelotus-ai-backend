@@ -1,0 +1,259 @@
+networks:
+  whitelotus:
+    name: whitelotus
+
+volumes:
+  postgres:
+    driver: local
+  redis:
+    driver: local
+  ingest_staging:
+    driver: local
+  certbot_conf:
+    driver: local
+  certbot_www:
+    driver: local
+
+x-ecr: &ecr ${ECR_REGISTRY}
+
+x-common-healthcheck: &common-healthcheck
+  interval: 30s
+  timeout: 5s
+  retries: 3
+  start_period: 30s
+
+x-depends-infra: &depends-infra
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+
+  # ── Infrastructure ───────────────────────────────────────────────────────────
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: postgres
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB:       ${POSTGRES_DB}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    networks:
+      - whitelotus
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis:/data
+    networks:
+      - whitelotus
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBIT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASS}
+    networks:
+      - whitelotus
+    restart: always
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  # ── Application Services ─────────────────────────────────────────────────────
+
+  session:
+    image: ${ECR_REGISTRY}/whitelotus-ai:session-${TAG:-latest}
+    container_name: session
+    env_file: .env.prod
+    environment:
+      - POSTGRES_HOST=postgres
+      - RABBIT_URL=amqp://${RABBIT_USER}:${RABBIT_PASS}@rabbitmq:5672/
+    networks:
+      - whitelotus
+    restart: always
+    depends_on: *depends-infra
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+
+  rag:
+    image: ${ECR_REGISTRY}/whitelotus-ai:rag-${TAG:-latest}
+    container_name: rag
+    user: "0:0"
+    env_file: .env.prod
+    environment:
+      - POSTGRES_HOST=postgres
+      - PGVECTOR_DSN=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      - RABBIT_URL=amqp://${RABBIT_USER}:${RABBIT_PASS}@rabbitmq:5672/
+    networks:
+      - whitelotus
+    volumes:
+      - ingest_staging:/data/ingest
+    restart: always
+    depends_on:
+      <<: *depends-infra
+      session:
+        condition: service_healthy
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+      start_period: 60s
+
+  integrations:
+    image: ${ECR_REGISTRY}/whitelotus-ai:integrations-${TAG:-latest}
+    container_name: integrations
+    env_file: .env.prod
+    environment:
+      - POSTGRES_HOST=postgres
+      - RABBIT_URL=amqp://${RABBIT_USER}:${RABBIT_PASS}@rabbitmq:5672/
+      - FRONTEND_URL=https://54.81.1.130.nip.io/app
+    networks:
+      - whitelotus
+    restart: always
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+      start_period: 20s
+
+  chat:
+    image: ${ECR_REGISTRY}/whitelotus-ai:chat-${TAG:-latest}
+    container_name: chat
+    env_file: .env.prod
+    environment:
+      - POSTGRES_HOST=postgres
+      - RAG_SERVICE_URL=http://rag:8004
+      - INTEGRATIONS_SERVICE_URL=http://integrations:8006
+      - RABBIT_URL=amqp://${RABBIT_USER}:${RABBIT_PASS}@rabbitmq:5672/
+    networks:
+      - whitelotus
+    restart: always
+    depends_on:
+      <<: *depends-infra
+      rag:
+        condition: service_started
+      integrations:
+        condition: service_started
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+
+  user:
+    image: ${ECR_REGISTRY}/whitelotus-ai:user-${TAG:-latest}
+    container_name: user
+    env_file: .env.prod
+    environment:
+      - POSTGRES_HOST=postgres
+      - RABBIT_URL=amqp://${RABBIT_USER}:${RABBIT_PASS}@rabbitmq:5672/
+    networks:
+      - whitelotus
+    restart: always
+    depends_on: *depends-infra
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q '[p]ackage[.]app[.]main' /proc/*/cmdline 2>/dev/null || exit 1"]
+
+  rest_api:
+    image: ${ECR_REGISTRY}/whitelotus-ai:rest_api-${TAG:-latest}
+    container_name: rest_api
+    env_file: .env.prod
+    environment:
+      - CHAT_SERVICE_URL=http://chat:8001
+      - SESSION_SERVICE_URL=http://session:8002
+      - RAG_SERVICE_URL=http://rag:8004
+      - USER_SERVICE_URL=http://user:8005
+      - INTEGRATIONS_SERVICE_URL=http://integrations:8006
+      - RABBIT_URL=amqp://${RABBIT_USER}:${RABBIT_PASS}@rabbitmq:5672/
+    volumes:
+      - ingest_staging:/data/ingest
+    networks:
+      - whitelotus
+    restart: always
+    depends_on:
+      <<: *depends-infra
+      user:
+        condition: service_healthy
+      chat:
+        condition: service_started
+      session:
+        condition: service_started
+      rag:
+        condition: service_started
+      integrations:
+        condition: service_started
+    healthcheck:
+      <<: *common-healthcheck
+      test: ["CMD-SHELL", "grep -q python /proc/*/cmdline 2>/dev/null || exit 1"]
+
+  frontend:
+    image: ${ECR_REGISTRY}/whitelotus-ai:frontend-${TAG:-latest}
+    container_name: frontend
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_DOCS_URL: ${NEXT_PUBLIC_DOCS_URL}
+    networks:
+      - whitelotus
+    restart: always
+    depends_on:
+      - rest_api
+
+  docs:
+    image: ${ECR_REGISTRY}/whitelotus-ai:docs-${TAG:-latest}
+    container_name: docs
+    networks:
+      - whitelotus
+    restart: always
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - certbot_conf:/etc/letsencrypt:ro
+      - certbot_www:/var/www/certbot
+    networks:
+      - whitelotus
+    restart: always
+    depends_on:
+      - frontend
+      - rest_api
+      - docs
+
+  certbot:
+    image: certbot/certbot:latest
+    container_name: certbot
+    volumes:
+      - certbot_conf:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    entrypoint: /bin/sh -c 'trap exit TERM; while :; do certbot renew --quiet; sleep 12h & wait $${!}; done'

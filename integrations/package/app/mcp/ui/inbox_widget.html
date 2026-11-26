@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    background: transparent;
+    color: #111;
+    padding: 8px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .title { font-weight: 600; font-size: 14px; color: #111; }
+  .count { font-size: 12px; color: #666; }
+  .list { display: flex; flex-direction: column; gap: 4px; }
+  .card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fff;
+    cursor: default;
+    transition: background 0.1s;
+  }
+  .card:hover { background: #f9fafb; }
+  .card-top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
+  .from { font-weight: 600; font-size: 13px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .date { font-size: 11px; color: #9ca3af; white-space: nowrap; flex-shrink: 0; }
+  .subject { font-size: 12px; color: #374151; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .snippet { font-size: 11px; color: #9ca3af; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty { text-align: center; padding: 24px 0; color: #9ca3af; font-size: 13px; }
+  .loading { text-align: center; padding: 24px 0; color: #9ca3af; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <span class="title">📧 Inbox</span>
+  <span class="count" id="count"></span>
+</div>
+<div id="root"><div class="loading">Loading…</div></div>
+
+<script>
+  const root = document.getElementById("root");
+  const countEl = document.getElementById("count");
+
+  function render(emails) {
+    if (!emails || emails.length === 0) {
+      root.innerHTML = '<div class="empty">No unread emails.</div>';
+      countEl.textContent = "";
+      return;
+    }
+    countEl.textContent = emails.length + " unread";
+    root.innerHTML = '<div class="list">' +
+      emails.map(e => {
+        const from = sanitize(e.from || "Unknown");
+        const subject = sanitize(e.subject || "(no subject)");
+        const date = sanitize(e.date || "");
+        const snippet = sanitize(e.snippet || "");
+        return `<div class="card">
+          <div class="card-top">
+            <span class="from">${from}</span>
+            <span class="date">${date}</span>
+          </div>
+          <div class="subject">${subject}</div>
+          <div class="snippet">${snippet}</div>
+        </div>`;
+      }).join("") +
+    "</div>";
+  }
+
+  function sanitize(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // MCP Apps bridge — listen for ui/notifications/tool-result
+  window.addEventListener("message", function(event) {
+    if (event.source !== window.parent) return;
+    const msg = event.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.method === "ui/notifications/tool-result") {
+      const sc = msg.params && msg.params.structuredContent;
+      if (Array.isArray(sc)) render(sc);
+    }
+  }, { passive: true });
+
+  // Send ui/initialize to signal readiness
+  window.parent.postMessage({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "ui/initialize",
+    params: {}
+  }, "*");
+</script>
+</body>
+</html>

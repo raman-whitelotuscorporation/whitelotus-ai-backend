@@ -1,0 +1,8 @@
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "whitelotus-integrations"
+      description: "Search the company knowledge base for internal documents and policies"
+      transport: "streamable_http"
+      url: "http://localhost:8006/mcp"
+      tool: "search_knowledge_base"

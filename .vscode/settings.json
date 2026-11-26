@@ -1,0 +1,23 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/chat/.venv/bin/python",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/sharedlib",
+    "${workspaceFolder}/chat/package",
+    "${workspaceFolder}/session/package",
+    "${workspaceFolder}/rag/package",
+    "${workspaceFolder}/rest_api/package",
+    "${workspaceFolder}/integrations/package",
+    "${workspaceFolder}/user/package",
+    "${workspaceFolder}/notify/package"
+  ],
+  "python.analysis.venvPath": "${workspaceFolder}",
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.ignore": ["**/node_modules", "**/.venv"],
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingModuleSource": "none",
+    "reportMissingImports": "none"
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  }
+}

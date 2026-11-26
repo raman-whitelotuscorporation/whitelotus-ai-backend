@@ -1,0 +1,50 @@
+# Secrets / environment files
+.env
+.env.prod
+.env.test
+.env.*.local
+.env.compose
+*.pem
+*.key
+*_secret*.json
+client_secret*.json
+
+# Dev artifacts
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.ruff_cache/
+**/.pytest_cache/
+**/node_modules/
+frontend/.next/
+**/coverage/
+**/.coverage
+**/*.log
+**/*.egg-info/
+**/.mypy_cache/
+
+# Git
+.git/
+.gitignore
+.gitlab-ci.yml
+
+# Docker
+docker-compose*.yaml
+build_and_push.sh
+nginx/
+
+# Docs / misc
+docs/site/
+tests/
+*.md
+*.html
+plugin/assets
+plugin/evaluation_set.yaml
+plugin/manifest.json
+plugin/mcp.json
+plugin/plugin.json
+plugin/test_mcp.sh
+plugin/.agents
+ollama/
+base_python_image/
+frontend/tsconfig.tsbuildinfo
